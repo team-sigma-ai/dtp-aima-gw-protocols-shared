@@ -35,6 +35,16 @@ enum PdfDisposition {
     PDF_DISPOSITION_INLINE      = 2;
 }
 
+// Whether a URL resolves, and what stops it when it does not
+enum LinkState {
+    LINK_STATE_UNSPECIFIED           = 0;
+    LINK_STATE_ACTIVE                = 1;
+    LINK_STATE_EXPIRED               = 2;
+    LINK_STATE_CONFIGURATION_DELETED = 3;
+    LINK_STATE_KEY_REVOKED           = 4;
+    LINK_STATE_KEY_DELETED           = 5;
+}
+
 // The sites permitted to frame a configuration's output
 message FrameAncestors {
     // A CSP frame-ancestors source expression
@@ -63,6 +73,8 @@ message Configuration {
     string pointer_url = 9;
     // The current revision
     ConfigurationRevision revision = 10;
+    // Whether the pointer URL resolves
+    LinkState pointer_state = 11;
 }
 
 // A configuration revision
@@ -119,6 +131,8 @@ message OutputVersion {
     uint64 size_bytes = 6;
     // When the output becomes due for deletion, in Unix epoch seconds
     int64 retain_until = 7;
+    // Whether the version URL resolves
+    LinkState version_state = 8;
 }
 
 // A customer-created link with its own expiry
@@ -133,6 +147,8 @@ message ExpiringLink {
     string key_id = 4;
     // The invocation the link resolves to
     string invocation_id = 5;
+    // Whether the URL resolves
+    LinkState state = 6;
 }
 
 // What an operation will cost and what it will affect
